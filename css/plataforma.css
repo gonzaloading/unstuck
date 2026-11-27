@@ -180,3 +180,12 @@ a.card:hover { border-color: var(--accent); }
   .page { padding: 20px 16px 44px; }
   .stats { grid-template-columns: 1fr; }
 }
+
+/* ---------- Niveles ---------- */
+.page-head h1 .lvl { font-family: var(--mono); font-weight: 300; color: var(--accent); }
+.cards.niveles { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.temas .cont { display: block; font-size: .78rem; color: var(--muted); }
+.temas .na { font-family: var(--mono); font-size: .75rem; color: var(--line-strong); }
+.tlink { color: var(--ink); font-weight: 600; text-decoration: none; }
+.tlink:hover { color: var(--accent); }
+.temas .file { padding: 1px 8px; }

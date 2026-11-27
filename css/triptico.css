@@ -55,7 +55,7 @@
   font-size: 7pt;
   color: var(--faint);
 }
-.tri-foot::after { content: "Hoja " counter(hoja) " / 4"; }
+.tri-foot::after { content: "Hoja " counter(hoja) " / " attr(data-total); }
 
 .tri-panel { min-width: 0; }
 .tri .sec + .sec { margin-top: 14px; }
@@ -114,6 +114,10 @@
 .toc .n { width: 18px; font-family: var(--mono); font-size: 8pt; color: var(--accent); }
 .toc .dots { flex: 1; border-bottom: 1px dotted var(--line-strong); transform: translateY(-3px); }
 .toc .pg { font-family: var(--mono); font-size: 8pt; color: var(--muted); }
+.objetivos { margin-top: 14px; }
+.objetivos ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 8.9pt; line-height: 1.4; }
+.objetivos li { position: relative; padding: 2px 0 2px 14px; }
+.objetivos li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
 .legend {
   margin-top: auto;
   padding-top: 6px;
@@ -244,6 +248,19 @@
   color: var(--muted);
 }
 .cut .tbl { margin: 0 0 4px; }
+
+/* ---------- Zona de notas: rellena con renglones el espacio libre del último panel ---------- */
+.tri-panel.con-notas { display: flex; flex-direction: column; }
+.tri-panel.con-notas > .sec { flex: 1; display: flex; flex-direction: column; }
+.notas {
+  flex: 1;
+  min-height: 70px;
+  margin-top: 12px;
+  padding-top: 3px;
+  border-top: 1px dashed var(--line-strong);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 23px, var(--line) 23px, var(--line) 24px);
+  background-position: 0 20px;
+}
 
 /* ---------- Pantalla ---------- */
 @media screen and (max-width: 1160px) {
