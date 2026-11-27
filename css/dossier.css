@@ -1,0 +1,328 @@
+/* =========================================================
+   UNSTUCK · Estilos comunes de los apuntes
+   Estilo «editor de código»: tinta oscura, un único color de
+   acento (azul petróleo), etiquetas // en monoespaciada y
+   tablas con filas a rayas.
+   ========================================================= */
+
+:root {
+  --ink: #1b1f24;
+  --muted: #5c6370;
+  --faint: #8b929c;
+  --line: #d5dbe1;
+  --line-strong: #9aa2ad;
+  --soft: #f3f6f8;
+  --bg: #e9ebee;
+  --paper: #ffffff;
+
+  --accent: #0b5f7a;          /* único color de acento: azul petróleo */
+  --accent-soft: #e6f1f4;
+  --marker: #8fc3d3;          /* barra de progreso de la portada web */
+  --bad: #9b2c2c;             /* solo para marcar errores */
+
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html { font-size: 10pt; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.45;
+}
+
+p { margin: 0 0 7px; }
+h1, h2, h3 { font-weight: 650; letter-spacing: -.005em; }
+h3 { font-size: 10.5pt; margin: 0 0 5px; line-height: 1.25; }
+b, strong { font-weight: 650; }
+s { color: var(--faint); text-decoration-thickness: 1px; }
+
+.mono { font-family: var(--mono); }
+.en { font-weight: 600; }
+.es { color: var(--muted); font-style: italic; font-weight: 400; }
+.small { font-size: 8.6pt; color: var(--muted); }
+.pr { font-weight: 700; color: var(--accent); }        /* pronombre destacado */
+
+.label {
+  font-family: var(--mono);
+  font-size: 7.3pt;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Títulos de sección ---------- */
+.sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12pt;
+  line-height: 1.25;
+  margin: 0 0 7px;
+  break-after: avoid;
+}
+.sec-num {
+  flex: none;
+  min-width: 16px;
+  font-family: var(--mono);
+  font-size: 10pt;
+  font-weight: 500;
+  color: var(--accent);
+}
+.sub-title {
+  font-size: 9.8pt;
+  margin: 10px 0 5px;
+  break-after: avoid;
+}
+.sub-title .mono { color: var(--accent); font-weight: 500; margin-right: 4px; }
+
+/* ---------- Cuadros ---------- */
+.callout {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-left: 2px solid var(--accent);
+  font-size: 9.2pt;
+  break-inside: avoid;
+}
+.callout > .label { display: block; margin-bottom: 2px; }
+.callout > .label::before { content: "// "; }
+.callout.regla { background: var(--accent-soft); }
+.callout.regla > .label { color: var(--accent); }
+.callout.atencion { border-left-color: var(--bad); background: #f7f1f1; }
+.callout.atencion > .label { color: var(--bad); }
+.callout.ampliacion { border: 1px dashed var(--line-strong); border-left: 2px solid var(--accent); }
+
+/* ---------- Tablas (reglas horizontales, sin cajas) ---------- */
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.1pt;
+  margin: 4px 0 8px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  break-inside: avoid;
+}
+.tbl th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 7.2pt;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.tbl td {
+  padding: 3.5px 6px;
+  vertical-align: top;
+}
+.tbl tbody tr:nth-child(even) td { background: var(--soft); }   /* filas a rayas */
+.tbl td.rowh {
+  font-family: var(--mono);
+  font-size: 7.8pt;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tbl td.rowh span { display: block; font-family: var(--font); font-size: 7.6pt; white-space: normal; }
+.tbl tbody tr.grp td {
+  background: none;
+  font-family: var(--mono);
+  font-size: 7.2pt;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 6px;
+}
+
+/* ---------- Errores ---------- */
+.errs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.errs li { padding: 5px 6px; font-size: 9.1pt; break-inside: avoid; }
+.errs li:nth-child(even) { background: var(--soft); }
+.errs .bad { color: var(--muted); }
+.errs .bad::before { content: "✗  "; color: var(--bad); font-weight: 700; }
+.errs .good { font-weight: 650; }
+.errs .good::before { content: "✓  "; color: var(--accent); font-weight: 700; }
+.errs .why { font-size: 8.1pt; color: var(--muted); padding-left: 16px; }
+
+/* ---------- Autoevaluación ---------- */
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { position: relative; padding: 3px 0 3px 18px; font-size: 9.1pt; line-height: 1.35; }
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ink);
+}
+
+/* =========================================================
+   WORKBOOK · A4 vertical
+   ========================================================= */
+@page {
+  size: A4;
+  margin: 14mm 15mm 15mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.5pt;
+    color: #8b929c;
+  }
+  @bottom-left {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.5pt;
+    color: #8b929c;
+  }
+}
+
+.sheet {
+  width: 210mm;
+  max-width: 100%;
+  margin: 24px auto;
+  padding: 14mm 15mm;
+  background: var(--paper);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, .1);
+}
+
+@media print {
+  body { background: none; }
+  .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+}
+
+.break-before { break-before: page; }
+
+/* Cabecera del documento */
+.doc-head { margin-bottom: 10px; }
+.doc-kicker {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+  text-transform: lowercase;
+}
+.doc-kicker span::before { content: "// "; color: var(--line-strong); }
+.doc-title { display: flex; align-items: baseline; gap: 12px; margin: 10px 0 2px; }
+.doc-title .num { font-family: var(--mono); font-size: 24pt; font-weight: 300; color: var(--accent); }
+.doc-title .num::before { content: "W"; color: var(--line-strong); }
+.doc-title h1 { font-size: 21pt; margin: 0; }
+.doc-sub { color: var(--muted); margin: 0 0 8px; }
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 8.8pt;
+}
+.doc-meta .label { margin-right: 6px; text-transform: lowercase; color: var(--accent); }
+.doc-meta .label::after { content: ":"; }
+.student { display: flex; gap: 30px; margin: 10px 0 6px; font-size: 9.2pt; }
+
+/* Ejercicios */
+.ex { margin: 0 0 15px; break-inside: avoid; }
+.ex-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+  break-after: avoid;
+}
+.ex-num { font-family: var(--mono); font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.ex-title { flex: 1; font-weight: 650; font-size: 11pt; }
+.ref { font-family: var(--mono); font-size: 7.4pt; color: var(--muted); white-space: nowrap; }
+.score { font-family: var(--mono); font-size: 8.4pt; white-space: nowrap; }
+.instr { color: var(--muted); font-size: 9pt; margin: 0 0 7px; }
+
+.fill {
+  display: inline-block;
+  min-width: 60px;
+  border-bottom: 1px solid var(--ink);
+  height: 1.05em;
+  vertical-align: -2px;
+}
+.fill.w2 { min-width: 120px; }
+.fill.w3 { min-width: 170px; }
+
+.list { margin: 0; padding-left: 1.7em; }
+.list > li { margin-bottom: 7px; padding-left: 2px; }
+.list li::marker { font-family: var(--mono); font-size: 8.2pt; color: var(--muted); }
+.list.cols-2 { columns: 2; column-gap: 36px; }
+.list.cols-3 { columns: 3; column-gap: 36px; }
+.list.cols-2 > li,
+.list.cols-3 > li { break-inside: avoid; }
+
+.rf { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+.rf .fill { flex: none; min-width: 54px; }
+
+.wline { border-bottom: 1px solid #b8bec7; height: 24px; }
+
+.opt {
+  display: inline-block;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  padding: 0 8px;
+  margin: 0 1px;
+  font-weight: 600;
+}
+
+.wordbank { border: 1px solid var(--line-strong); padding: 4px 10px; margin-bottom: 8px; font-size: 9.2pt; }
+.wordbank .label { margin-right: 8px; }
+
+.dialogue { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.dialogue .line {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 10px;
+  padding: 3px 6px;
+  line-height: 1.75;
+}
+.dialogue .line:nth-child(even) { background: var(--soft); }
+.dialogue .who { font-family: var(--mono); font-size: 7.6pt; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.blank {
+  display: inline-block;
+  min-width: 58px;
+  border-bottom: 1px solid var(--ink);
+  line-height: 1.1;
+}
+.blank sup { font-family: var(--mono); font-size: 6.8pt; color: var(--accent); }
+
+.reading {
+  border: 1px solid var(--line-strong);
+  padding: 10px 14px;
+  line-height: 1.75;
+  font-size: 10pt;
+}
+.reading h3 { font-size: 10.5pt; margin-bottom: 3px; }
+.refw { font-weight: 650; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.refw sup { font-family: var(--mono); font-size: 6.8pt; color: var(--accent); }
+
+.myerrors { border: 1px solid var(--line-strong); padding: 8px 12px 4px; break-inside: avoid; }
+
+.solutions { columns: 2; column-gap: 28px; font-size: 9.2pt; }
+.sol { break-inside: avoid; margin-bottom: 10px; }
+.sol h3 { font-size: 9.4pt; color: var(--accent); margin-bottom: 2px; }
+.sol ol { margin: 0; padding-left: 2.3em; }
+.sol li::marker { font-family: var(--mono); font-size: 8pt; color: var(--muted); }
+
+/* ---------- Pantallas pequeñas ---------- */
+@media screen and (max-width: 760px) {
+  .sheet { margin: 0; padding: 16px; box-shadow: none; }
+  .list.cols-2, .list.cols-3, .solutions { columns: 1; }
+}
