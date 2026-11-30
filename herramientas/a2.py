@@ -13,6 +13,91 @@ NIVEL = dict(codigo='A2', nombre='Base', total=9)
 TEMAS = []
 
 # =====================================================================
+# 01 · PRONOMBRES PERSONALES · la teoría está hecha a mano (teoria/a2-01-…);
+#      aquí solo van los datos del workbook.
+# =====================================================================
+LECTURA_01 = (
+    'Every Friday night, my friends and I play online. <span class="refw">We<sup>1</sup></span> are a team of four. Leo is our leader. '
+    '<span class="refw">He<sup>2</sup></span> is 25 and works as a programmer, so he always fixes our computer problems. Nerea is our best player. '
+    'The other teams are scared of <span class="refw">her<sup>3</sup></span>! My little brother Iker sometimes plays with <span class="refw">us<sup>4</sup></span>, '
+    'but he talks too much and Leo gets angry with <span class="refw">him<sup>5</sup></span>. Our favourite game is quite old, but '
+    '<span class="refw">it<sup>6</sup></span> is still a lot of fun. We play it for hours. Last week, two new players joined our server. '
+    '<span class="refw">They<sup>7</sup></span> were from Mexico and they were really friendly, so we invited <span class="refw">them<sup>8</sup></span> '
+    'to our group chat. Now our squad has six players!'
+)
+
+TEMAS.append(dict(
+    num='01', slug='pronombres-personales', titulo='Pronombres personales',
+    sub='formas de sujeto y de objeto',
+    contenido='I, you, he, she, it, we, they · me, him, her, us, them',
+    tiempo='30–40 min',
+    paneles=None,
+    autoeval=[],
+    ejercicios=[
+        EJ('lista', 'Identifica el pronombre sujeto', '§2 · §4', 'Escribe el pronombre sujeto: I, you, he, she, it, we, they.', [
+            'Rosalía', 'my laptop', 'Vinícius and Mbappé', 'my sister and I', 'the Wi-Fi', 'you and your friends',
+            'Pedro Pascal', 'my parents', 'Netflix', 'my headphones', 'Spain', 'Billie Eilish',
+        ], ['she', 'it', 'they', 'we', 'it', 'you', 'he', 'they', 'it', 'they (headphones es plural)', 'it', 'she'], cols=3),
+        EJ('lista', 'Sustitución por pronombre', '§2 · §3', 'Escribe el pronombre sujeto que sustituye a las palabras en negrita.', [
+            '__Taylor Swift__ is on tour in Europe.', '__My phone__ is dead. I need a charger.',
+            '__Real Madrid and Barça__ play on Sunday.', '__My friends and I__ are going to a concert.',
+            '__Your brother__ is really funny.', '__The pizza__ is in the oven.',
+            '__The new episodes__ are on Netflix now.', '__You and Marta__ are always late!',
+        ], ['She', 'It', 'They', 'We', 'He', 'It', 'They', 'You']),
+        EJ('elegir', 'Sujeto u objeto', '§6', 'Rodea la forma correcta. Antes del verbo: sujeto. Detrás del verbo o de una preposición: objeto.', [
+            'Can you help [I/me]?', '[She/Her] works in a hospital.', "I don't know [they/them].",
+            'This present is for [he/him].', '[We/Us] love this song!', 'Do you want to come with [we/us]?',
+            'My mum calls [I/me] every day.', '[They/Them] are my best friends.',
+            "Where's my wallet? I can't find [it/him].", "Look at [she/her]! She's dancing on the table!",
+        ], ['me', 'She', 'them', 'him', 'We', 'us', 'me', 'They', 'it', 'her']),
+        EJ('dialogo', 'Diálogo: pronombres objeto', '§6 · §8', 'Completa el diálogo.', [
+            ('Dani', 'Hey Laura! Are you going to the Bad Bunny concert?'),
+            ('Laura', "Yes! I've got two tickets. I bought ___ last night."),
+            ('Dani', "Two? Who's the other one for?"),
+            ('Laura', 'For ___, of course!'),
+            ('Dani', 'No way! Thank ___ so much!'),
+            ('Laura', 'My brother wanted to come, but I said no to ___.'),
+            ('Dani', 'Poor guy! And Sara? Is she coming?'),
+            ('Laura', 'No idea. Can you call ___? She never answers ___.'),
+            ('Dani', 'OK. Can you send me a photo of my ticket?'),
+            ('Laura', "Sure, I'll send ___ to you now."),
+            ('Dani', 'Great! My cousins are coming with ___ too, so you can meet ___.'),
+        ], ['them (the tickets)', 'you', 'you', 'him', 'her', 'me', 'it (the photo)', 'us', 'them'],
+            banco='me · you · him · her · it · us · them (alguna se repite)'),
+        EJ('reescribir', 'Corrección de errores', '§5 · §9', 'Cada oración contiene **un** error. Escríbela correctamente.', [
+            'Is very cold today.', 'My new trainers? He is from Nike.', 'I watched the new Spider-Man film and I loved.',
+            'My sister she works in a bank.', 'Come with I to the party!', 'Yesterday i went to the gym.',
+            'Her is my girlfriend.', "Is 10 o'clock. We're late!", "I can't find my keys. Have you seen it?",
+            'Messi is a legend. Everybody loves he.',
+        ], ["It's very cold today.", 'My new trainers? They are from Nike.', '… and I loved it.',
+            'My sister works in a bank. (sobra «she»)', 'Come with me to the party!', 'Yesterday I went to the gym.',
+            'She is my girlfriend.', "It's 10 o'clock. We're late!", 'Have you seen them? (keys es plural)',
+            'Everybody loves him.']),
+        EJ('reescribir', 'Traducción ES → EN', '§5 · §7 · §8', 'Atención a los pronombres que el español omite.', [
+            'Llueve mucho en Londres.', 'Es muy tarde.', 'Mi hermano vive en Berlín. Trabaja en un hotel.', 'Te quiero.',
+            '¿La conoces? (a Marta)', '¿La has visto? (la película)', '¡Me encanta!', 'Llámame mañana.',
+            'Son las nueve.', 'Este regalo es para vosotros.',
+        ], ['It rains a lot in London.', "It's very late.", 'My brother lives in Berlin. He works in a hotel.', 'I love you.',
+            'Do you know her?', 'Have you seen it?', 'I love it!', 'Call me tomorrow.', "It's nine o'clock.",
+            'This present is for you.']),
+        EJ('lectura', 'Reading: referencia pronominal', 'todo el tema',
+           'Lee el texto. Responde true o false e indica a quién o a qué se refiere cada pronombre subrayado.', [],
+           ['True', 'False (es Nerea)', 'True',
+            'my friends and I (el equipo)', 'Leo', 'Nerea', 'the team (my friends and me)', 'Iker',
+            'our favourite game', 'the two new players', 'the two new players'],
+           texto=('My Friday night squad', LECTURA_01),
+           tf=['Leo is a programmer.', 'Iker is the best player in the team.', 'The new players are from Mexico.'],
+           preguntas=['**We** (1) →', '**He** (2) →', '**her** (3) →', '**us** (4) →',
+                      '**him** (5) →', '**it** (6) →', '**They** (7) →', '**them** (8) →'],
+           titulo_preguntas='¿A quién o a qué se refiere?'),
+        EJ('produccion', 'Producción escrita', 'todo el tema',
+           'Describe a 4 personas (familia, amigos o personajes públicos): 2 oraciones por persona, una con pronombre sujeto y otra con pronombre objeto.', [], [],
+           modelo='My best friend is Álex. **He** is crazy about football. I play FIFA with **him** every weekend.',
+           lineas=8, speaking='Grábate presentando a tu familia o a tu grupo de amigos. Comprueba que no omites el sujeto y que usas la forma de objeto detrás de preposición.'),
+    ],
+))
+
+# =====================================================================
 # 02 · EL VERBO TO BE
 # =====================================================================
 TEMAS.append(dict(

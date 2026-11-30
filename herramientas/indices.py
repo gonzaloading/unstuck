@@ -10,10 +10,9 @@ NIVELES = {
     'A2': dict(
         nombre='Base',
         desc='Repaso rápido de las estructuras fundamentales para entrar en calor. Temas cortos y directos: '
-             'teoría en tríptico de 2 hojas (el tema 01, de 4) y workbook de 3 a 5 páginas.',
+             'teoría y workbook en tríptico de 2 hojas cada uno (el tema 01, de 4 y 3).',
         objetivo='Consolidar la base sin lagunas',
-        temas=[('01', 'Pronombres personales', 'I, you, he, she, it, we, they · me, him, her, us, them')] +
-              [(t['num'], t['titulo'], t['contenido']) for t in a2.TEMAS],
+        temas=[(t['num'], t['titulo'], t['contenido']) for t in a2.TEMAS],
         hechos=True,
     ),
     'B1': dict(
@@ -111,7 +110,7 @@ def html_indice(codigo, n):
     <div class="doc-meta">
       <span><span class="label">Nivel</span>{codigo} · {n["nombre"]}</span>
       <span><span class="label">Temas</span>{len(n["temas"])}</span>
-      <span><span class="label">Formato</span>teoría (tríptico) + workbook</span>
+      <span><span class="label">Formato</span>teoría + workbook en tríptico</span>
       <span><span class="label">Objetivo</span>{n["objetivo"]}</span>
     </div>
   </header>

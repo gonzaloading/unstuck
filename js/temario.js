@@ -44,7 +44,7 @@ UNSTUCK.niveles = [
     "id": "a2",
     "codigo": "A2",
     "nombre": "Base",
-    "desc": "Repaso rápido de las estructuras fundamentales para entrar en calor. Temas cortos y directos: teoría en tríptico de 2 hojas (el tema 01, de 4) y workbook de 3 a 5 páginas.",
+    "desc": "Repaso rápido de las estructuras fundamentales para entrar en calor. Temas cortos y directos: teoría y workbook en tríptico de 2 hojas cada uno (el tema 01, de 4 y 3).",
     "objetivo": "Consolidar la base sin lagunas",
     "indice": "pdf/a2/indice-a2.pdf",
     "temas": [

@@ -1,0 +1,78 @@
+/* =========================================================
+   UNSTUCK · Workbook en tríptico
+   A4 horizontal con 3 paneles por hoja. Los ejercicios fluyen
+   de un panel al siguiente (columnas CSS) y nunca se parten.
+   Se carga DESPUÉS de dossier.css.
+   ========================================================= */
+
+@page {
+  size: A4 landscape;
+  margin: 9mm 7mm 11mm;          /* con 14 mm entre columnas, cada panel mide justo 1/3 del folio */
+}
+
+body.wb-tri { background: var(--paper); }
+
+.wbt {
+  columns: 3;
+  column-gap: 14mm;
+  column-fill: auto;
+  column-rule: 1px dashed #c9ced6;   /* líneas de plegado */
+  font-size: 9.3pt;
+}
+/* Los ejercicios pueden continuar en el panel siguiente, pero nunca se separa el título
+   de sus primeros ítems ni se parte un ítem, una línea de diálogo o un texto. */
+.wbt .ex { break-inside: auto; }
+.wbt .ex-head, .wbt .instr, .wbt .wordbank { break-after: avoid; }
+.wbt .list > li, .wbt .dialogue .line, .wbt .reading, .wbt .myerrors,
+.wbt .list.cols-3, .wbt .callout { break-inside: avoid; }
+.wbt .list { orphans: 2; widows: 2; }
+
+/* ---------- Portada (panel 1) ---------- */
+.wbt .cover-panel { height: 189mm; break-after: column; }
+.wbt .cover-num::before { content: "W"; }
+.wbt .student { flex-direction: column; gap: 8px; margin: 12px 0 2px; }
+.wbt .student .fill.w3 { min-width: 170px; }
+.wbt .student .fill { min-width: 70px; }
+
+/* ---------- Ejercicios ---------- */
+.wbt .ex { margin: 0 0 14px; }
+.wbt .ex-head { gap: 8px; margin-bottom: 5px; }
+.wbt .ex-title { font-size: 10.4pt; }
+.wbt .instr { font-size: 8.8pt; margin-bottom: 6px; }
+.wbt .instr .ref { margin-right: 6px; color: var(--accent); }
+
+.wbt .list.cols-2 { columns: 1; }
+.wbt .list.cols-3 { columns: 2; column-gap: 18px; }
+.wbt .list > li { margin-bottom: 6px; }
+.wbt .wline { height: 22px; }
+.wbt .fill { min-width: 50px; }
+.wbt .fill.w2 { min-width: 92px; }
+.wbt .rf .fill { min-width: 50px; }
+
+.wbt .wordbank { padding: 4px 8px; font-size: 8.6pt; }
+.wbt .dialogue .line { grid-template-columns: 42px 1fr; gap: 8px; padding: 2px 4px; line-height: 1.7; }
+.wbt .reading { padding: 8px 10px; font-size: 9.3pt; line-height: 1.6; }
+.wbt .myerrors { padding: 8px 10px 4px; }
+
+/* ---------- Soluciones: empiezan en un panel propio que se puede doblar ---------- */
+.wbt .wb-sol { break-before: column; break-inside: auto; }
+.wbt .solutions { columns: 1; font-size: 8.8pt; }
+.wbt .sol { break-inside: avoid; margin-bottom: 9px; }
+.wbt .sol h3 { margin-bottom: 1px; }
+.wbt .sol p { margin: 0; line-height: 1.55; }
+.wbt .sn { margin-right: 3px; font-family: var(--mono); font-size: 7.4pt; color: var(--accent); }
+
+/* ---------- Pantalla: una sola columna para leer en el navegador ---------- */
+@media screen {
+  body.wb-tri { background: var(--bg); }
+  .wbt {
+    columns: 1;
+    column-rule: none;
+    max-width: 100mm;
+    margin: 24px auto;
+    padding: 18px;
+    background: var(--paper);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, .1);
+  }
+  .wbt .cover-panel { height: auto; }
+}

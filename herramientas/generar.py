@@ -157,7 +157,7 @@ def _cuerpo(e):
         preg = ''.join(f'<li>{md(x)}<div class="wline"></div></li>' for x in e['preguntas'])
         return (f'<div class="reading"><h3>{e["texto"][0]}</h3>{md(e["texto"][1])}</div>'
                 f'<p style="margin:8px 0 4px"><b>True or false?</b></p><ol class="list" type="a">{tf}</ol>'
-                f'<p style="margin:8px 0 4px"><b>Answer the questions.</b></p>'
+                f'<p style="margin:8px 0 4px"><b>{e.get("titulo_preguntas", "Answer the questions.")}</b></p>'
                 f'<ol class="list" type="a" start="{len(e["tf"]) + 1}">{preg}</ol>')
     if tipo == 'produccion':
         lineas = '<div class="wline"></div>' * e.get('lineas', 8)
@@ -168,37 +168,37 @@ def _cuerpo(e):
 
 def _ejercicio(i, e):
     pts = _puntos(e)
-    score = f'___ / {pts}' if pts else 'sin puntuación'
+    score = f'___ / {pts}' if pts else 'sin nota'
     return f'''
   <section class="ex">
-    <div class="ex-head"><span class="ex-num">Ej. {i}</span><span class="ex-title">{e["titulo"]}</span>
-      <span class="ref">Teoría {e["ref"]}</span><span class="score">{score}</span></div>
-    <p class="instr">{md(e["instr"])}</p>
+    <div class="ex-head"><span class="ex-num">Ej. {i}</span><span class="ex-title">{e["titulo"]}</span><span class="score">{score}</span></div>
+    <p class="instr"><span class="ref">teoría {e["ref"]}</span>{md(e["instr"])}</p>
     {_cuerpo(e)}
   </section>'''
 
 
 def _soluciones(t, total):
+    """Soluciones compactas: respuestas numeradas en línea (el baremo está en la portada)."""
     bloques = ''
     for i, e in enumerate(t['ejercicios'], 1):
         if e['tipo'] == 'produccion':
             continue
-        tipo_lista = ' type="a"' if e['tipo'] == 'lectura' else ''
-        li = ''.join(f'<li>{md(s)}</li>' for s in e['sols'])
-        bloques += f'<div class="sol"><h3>Ej. {i} · {e["titulo"]}</h3><ol{tipo_lista}>{li}</ol></div>'
-    a, b = round(total * 0.9), round(total * 0.7)
-    bloques += f'''<div class="sol"><h3>Interpretación de la puntuación</h3><table class="tbl"><tbody>
-      <tr><td class="rowh">{a}–{total}</td><td>Tema dominado. Continúa con el siguiente.</td></tr>
-      <tr><td class="rowh">{b}–{a - 1}</td><td>Repasa las secciones de tus fallos y repite esos ejercicios en 2 días.</td></tr>
-      <tr><td class="rowh">&lt; {b}</td><td>Relee la teoría y repite el workbook la próxima semana.</td></tr>
-    </tbody></table></div>'''
+        letras = e['tipo'] == 'lectura'
+        items = [f'<span class="sn">{"abcdefghijklmnopqrstuvwxyz"[k] if letras else k + 1}</span>{md(x)}'
+                 for k, x in enumerate(e['sols'])]
+        bloques += f'<div class="sol"><h3>Ej. {i} · {e["titulo"]}</h3><p>{" &nbsp;·&nbsp; ".join(items)}</p></div>'
     return bloques
 
 
 def html_workbook(t, nivel):
+    """Workbook en tríptico: portada en el panel 1, ejercicios que fluyen y soluciones en un panel aparte."""
     total = sum(_puntos(e) for e in t['ejercicios'])
     pie = f'Unstuck · Inglés · {nivel["codigo"]} · Workbook {t["num"]} · {t["titulo"]}'
     ejercicios = ''.join(_ejercicio(i, e) for i, e in enumerate(t['ejercicios'], 1))
+    lista = ''.join(
+        f'<li><span class="n">{i}</span>{e["titulo"]}<span class="dots"></span><span class="pg">{_puntos(e) or "—"}</span></li>'
+        for i, e in enumerate(t['ejercicios'], 1))
+    a, b = round(total * 0.9), round(total * 0.7)
     return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -206,32 +206,43 @@ def html_workbook(t, nivel):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workbook {nivel["codigo"]}·{t["num"]} · {t["titulo"]}</title>
   <link rel="stylesheet" href="../css/dossier.css">
+  <link rel="stylesheet" href="../css/workbook-triptico.css">
   <style>@page {{ @bottom-left {{ content: "{pie}"; }} }}</style>
 </head>
-<body class="workbook">
-<main class="sheet">
-  <header class="doc-head">
-    <div class="doc-kicker label"><span>Unstuck · Inglés · {nivel["codigo"]}</span><span>Workbook</span></div>
-    <div class="doc-title"><span class="num">{t["num"]}</span><h1>{t["titulo"]}</h1></div>
-    <p class="doc-sub">Ejercicios: {md(t["sub"])}</p>
-    <div class="doc-meta">
-      <span><span class="label">Teoría</span>Tema {t["num"]}</span>
-      <span><span class="label">Tiempo</span>{t.get("tiempo", "20–30 min")}</span>
-      <span><span class="label">Total</span>{total} puntos</span>
-      <span><span class="label">Soluciones</span>última página</span>
-    </div>
+<body class="workbook wb-tri">
+<main class="wbt">
+  <section class="cover-panel">
+    <div class="cover-kicker label"><span>Unstuck · Inglés · {nivel["codigo"]}</span><span>Workbook</span></div>
+    <div class="cover-num">{t["num"]}</div>
+    <h1>{t["titulo"]}</h1>
+    <p class="cover-sub">Ejercicios: {md(t["sub"])}</p>
+    <table class="tbl"><tbody>
+      <tr><td class="rowh">Nivel</td><td>{nivel["codigo"]} · {nivel["nombre"]} · tema {t["num"]} de {nivel["total"]:02d}</td></tr>
+      <tr><td class="rowh">Teoría</td><td>Tema {t["num"]}</td></tr>
+      <tr><td class="rowh">Tiempo</td><td>{t.get("tiempo", "20–30 min")}</td></tr>
+      <tr><td class="rowh">Total</td><td>{total} puntos</td></tr>
+    </tbody></table>
     <div class="student"><span>Fecha <span class="fill w3"></span></span><span>Puntuación <span class="fill"></span> / {total}</span></div>
-  </header>
-  <p class="instr">Cada ejercicio indica la sección de teoría relacionada. Corrige con las soluciones y anota tus fallos en el cuadro final.</p>
+    <div class="toc"><div class="label">Ejercicios · puntos</div><ol>{lista}
+      <li><span class="n">—</span>Registro de errores y soluciones<span class="dots"></span><span class="pg">—</span></li></ol></div>
+    <div class="objetivos"><div class="label">Cómo trabajar</div><ul>
+      <li>Haz los ejercicios sin mirar la teoría.</li>
+      <li>Las soluciones están en un panel aparte: dóblalo hacia atrás mientras trabajas.</li>
+      <li>Copia tus fallos en el registro de errores y repásalos a los dos días.</li>
+    </ul></div>
+    <div class="legend"><span class="label">Baremo</span><br>{a}–{total}: tema dominado · {b}–{a - 1}: repasa tus fallos · &lt; {b}: relee la teoría</div>
+  </section>
   {ejercicios}
   <section class="ex">
     <div class="myerrors">
-      <h3>Registro de errores <span class="small">· escribe la versión correcta, no la incorrecta</span></h3>
-      <div class="wline"></div><div class="wline"></div><div class="wline"></div><div class="wline"></div>
+      <h3>Registro de errores</h3>
+      <p class="small" style="margin:0 0 2px">Escribe la versión correcta, no la incorrecta.</p>
+      <div class="wline"></div><div class="wline"></div><div class="wline"></div><div class="wline"></div><div class="wline"></div><div class="wline"></div>
     </div>
   </section>
-  <section class="break-before">
-    <div class="ex-head"><span class="ex-num">Anexo</span><span class="ex-title">Soluciones · Workbook {t["num"]}</span><span class="score">Total ___ / {total}</span></div>
+  <section class="wb-sol">
+    <div class="ex-head"><span class="ex-num">Anexo</span><span class="ex-title">Soluciones</span><span class="score">Total ___ / {total}</span></div>
+    <p class="small" style="margin:0 0 8px">Dobla este panel hacia atrás mientras haces los ejercicios.</p>
     <div class="solutions">{_soluciones(t, total)}</div>
   </section>
 </main>
@@ -291,17 +302,19 @@ def main():
         base = f'{nivel_id}-{t["num"]}-{t["slug"]}.html'
         h_teo = FUENTE / 'teoria' / base
         h_wb = FUENTE / 'workbook' / base
-        h_teo.write_text(html_teoria(t, nivel), encoding='utf-8')
+        con_teoria = bool(t.get('paneles'))          # el tema 01 tiene la teoría hecha a mano
+        if con_teoria:
+            h_teo.write_text(html_teoria(t, nivel), encoding='utf-8')
         html_wb, total = html_workbook(t, nivel)
         h_wb.write_text(html_wb, encoding='utf-8')
-        hojas, avisos = medir_paneles(h_teo)
-        linea = f'{nivel["codigo"]}·{t["num"]} {t["titulo"]:<34} paneles {" | ".join(" ".join(h) for h in hojas)}'
+        hojas, avisos = medir_paneles(h_teo) if con_teoria else ([], [])
+        linea = f'{nivel["codigo"]}·{t["num"]} {t["titulo"]:<34} paneles {" | ".join(" ".join(h) for h in hojas) or "(teoría a mano)"}'
         if con_pdf:
             carpeta = RAIZ / nivel['codigo']
             nombre = t['titulo'].replace(':', ' -')   # «:» no es válido en nombres de archivo de macOS
-            pt = pdf(h_teo, carpeta / 'Teoría' / f'T{t["num"]} - {nombre}.pdf')
+            pt = pdf(h_teo, carpeta / 'Teoría' / f'T{t["num"]} - {nombre}.pdf') if con_teoria else '—'
             pw = pdf(h_wb, carpeta / 'Workbook' / f'W{t["num"]} - {nombre}.pdf')
-            linea += f'  · PDF teoría {pt} h · workbook {pw} p · {total} pts'
+            linea += f'  · PDF teoría {pt} h · workbook {pw} h · {total} pts'
         print(linea)
         for a in avisos:
             print('   ⚠ DESBORDA', a)
